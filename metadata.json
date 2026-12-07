@@ -1,0 +1,8 @@
+{
+  "name": "Hemofília.cat — Associació Catalana de l'Hemofília",
+  "description": "PWA multilingüe informativa i de gestió de continguts basada en hemofilia.cat: guies mèdiques sobre l'hemofília i coagulopaties, novetats, consultes de pacients i notificacions push.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

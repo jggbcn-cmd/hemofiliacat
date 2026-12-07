@@ -1,0 +1,302 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "Multilingual educational guide or service page managed via the CMS.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["disease", "carriers", "treatment", "services"]
+        },
+        "order": {
+          "type": "number"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "readTimeMin": {
+          "type": "number"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "translations": {
+          "type": "object",
+          "description": "Map of ca, es, en, fr, de localized title, summary, and body."
+        }
+      },
+      "required": [
+        "id",
+        "slug",
+        "category",
+        "order",
+        "published",
+        "imageKey",
+        "readTimeMin",
+        "authorId",
+        "createdAt",
+        "updatedAt",
+        "translations"
+      ]
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "Multilingual news update or announcement for the Novetats section.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["event", "grants", "community", "research"]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "publishedDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "translations": {
+          "type": "object",
+          "description": "Map of ca, es, en, fr, de localized title, excerpt, and body."
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "featured",
+        "published",
+        "publishedDate",
+        "imageKey",
+        "authorId",
+        "createdAt",
+        "updatedAt",
+        "translations"
+      ]
+    },
+    "PatientInquiry": {
+      "title": "PatientInquiry",
+      "description": "Patient or family inquiry requesting information from the association.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "language": {
+          "type": "string",
+          "enum": ["ca", "es", "en", "fr", "de"]
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["diagnosis", "carriers", "treatment", "psychological", "physiotherapy", "grants", "other"]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3000
+        },
+        "consentAccepted": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in_review", "answered"]
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "fullName",
+        "email",
+        "phone",
+        "language",
+        "topic",
+        "message",
+        "consentAccepted",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PushAnnouncement": {
+      "title": "PushAnnouncement",
+      "description": "Recorded push notification broadcast sent by administrators.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "targetLanguage": {
+          "type": "string",
+          "enum": ["all", "ca", "es", "en", "fr", "de"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 500
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "sentCount": {
+          "type": "number"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "targetLanguage",
+        "title",
+        "body",
+        "url",
+        "sentCount",
+        "authorId",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit administrator role mapping.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Multilingual educational articles and services."
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsItem" },
+      "description": "Multilingual association news and announcements."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/PatientInquiry" },
+      "description": "Patient information requests (PII restricted to admins)."
+    },
+    "/push_announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/PushAnnouncement" },
+      "description": "Push notification history visible to subscribers and admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role directory."
+    }
+  }
+}
