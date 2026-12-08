@@ -8,21 +8,41 @@ import { GuidesSection } from './components/GuidesSection';
 import { NewsSection } from './components/NewsSection';
 import { PatientInquirySection } from './components/PatientInquirySection';
 import { CMSDashboard } from './components/CMSDashboard';
-import { CareToolsSection } from './components/CareToolsSection';
+import { CareToolsSection, CareToolTab } from './components/CareToolsSection';
 import { MobileTabBar } from './components/MobileTabBar';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { SEED_ARTICLES, SEED_NEWS } from './data/seedContent';
 import { auth } from './firebase';
 import { usePushNotifications } from './hooks/usePushNotifications';
 import { UI_TRANSLATIONS } from './i18n/translations';
+import { TOOLS_TRANSLATIONS } from './i18n/toolsTranslations';
 import {
   fetchPublishedArticles,
   fetchPublishedNews,
   fetchPushAnnouncements,
 } from './services/firestoreService';
-import { Article, LocaleCode, NewsItem, PushAnnouncement } from './types/cms';
+import { Article, LocaleCode, NewsItem, PortalView, PushAnnouncement } from './types/cms';
 
 const STORAGE_LANG_KEY = 'hemofilia_cat_lang';
+
+const VIEW_TO_HASH: Record<PortalView, string> = {
+  home: '#inici',
+  guides: '#guies',
+  tools: '#eines',
+  news: '#novetats',
+  inquiry: '#consultes',
+  cms: '#cms',
+};
+
+function hashToView(rawHash: string): PortalView {
+  const clean = rawHash.replace(/^\/?#?/, '').toLowerCase();
+  if (clean === 'guies' || clean === 'serveis') return 'guides';
+  if (clean === 'eines') return 'tools';
+  if (clean === 'novetats') return 'news';
+  if (clean === 'consultes') return 'inquiry';
+  if (clean === 'cms') return 'cms';
+  return 'home';
+}
 
 function getInitialLocale(): LocaleCode {
   try {
@@ -38,8 +58,17 @@ function getInitialLocale(): LocaleCode {
 
 export default function App() {
   const [locale, setLocale] = useState<LocaleCode>(getInitialLocale);
-  const [viewMode, setViewMode] = useState<'public' | 'cms'>('public');
-  const [activeSection, setActiveSection] = useState<string>('inici');
+  const [portalView, setPortalView] = useState<PortalView>(() =>
+    typeof window !== 'undefined' ? hashToView(window.location.hash) : 'home'
+  );
+
+  const [pendingArticleId, setPendingArticleId] = useState<string | null>(null);
+  const [pendingNewsId, setPendingNewsId] = useState<string | null>(null);
+  const [requestedToolsTab, setRequestedToolsTab] = useState<CareToolTab | null>(null);
+  const [requestedMapsQuery, setRequestedMapsQuery] = useState<{
+    query: string;
+    nonce: number;
+  } | null>(null);
 
   const [articles, setArticles] = useState<Article[]>(SEED_ARTICLES);
   const [news, setNews] = useState<NewsItem[]>(SEED_NEWS);
@@ -50,6 +79,7 @@ export default function App() {
   const [authReady, setAuthReady] = useState<boolean>(false);
 
   const strings = UI_TRANSLATIONS[locale];
+  const portalStrings = TOOLS_TRANSLATIONS[locale].portal;
   const {
     pushState,
     busy: pushBusy,
@@ -67,6 +97,14 @@ export default function App() {
       // ignore
     }
   }, [locale]);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setPortalView(hashToView(window.location.hash));
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (currentUser) => {
@@ -97,13 +135,47 @@ export default function App() {
     void loadPublicContent();
   }, [loadPublicContent]);
 
-  const navigateToSection = (sectionId: string) => {
-    setActiveSection(sectionId);
-    const el = document.getElementById(sectionId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const selectPortalView = useCallback((view: PortalView) => {
+    setPortalView(view);
+    const targetHash = VIEW_TO_HASH[view];
+    if (window.location.hash !== targetHash) {
+      window.history.replaceState(null, '', targetHash);
     }
-  };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleOpenGuide = useCallback(
+    (articleId: string) => {
+      setPendingArticleId(articleId);
+      selectPortalView('guides');
+    },
+    [selectPortalView]
+  );
+
+  const handleOpenNews = useCallback(
+    (newsId: string) => {
+      setPendingNewsId(newsId);
+      selectPortalView('news');
+    },
+    [selectPortalView]
+  );
+
+  const handleLocateInMaps = useCallback(
+    (query: string) => {
+      setRequestedToolsTab('maps');
+      setRequestedMapsQuery({ query, nonce: Date.now() });
+      selectPortalView('tools');
+    },
+    [selectPortalView]
+  );
+
+  const handleNavigateFromHashUrl = useCallback(
+    (url: string) => {
+      const hashPart = url.includes('#') ? url.slice(url.indexOf('#')) : url;
+      selectPortalView(hashToView(hashPart));
+    },
+    [selectPortalView]
+  );
 
   const handleTogglePush = () => {
     if (pushState === 'subscribed') {
@@ -115,12 +187,12 @@ export default function App() {
 
   return (
     <ErrorBoundary>
-      <div className="min-h-screen flex flex-col bg-[#FBF9F5] text-[#1C1917] pb-16 md:pb-0">
+      <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 pb-16 md:pb-0">
         <Header
           strings={strings.nav}
-          viewMode={viewMode}
-          onToggleView={setViewMode}
-          onNavigateSection={navigateToSection}
+          portalStrings={portalStrings}
+          activeView={portalView}
+          onSelectView={selectPortalView}
         />
 
         <UtilityRibbon
@@ -133,7 +205,7 @@ export default function App() {
         />
 
         <main className="flex-1">
-          {viewMode === 'cms' ? (
+          {portalView === 'cms' && (
             <CMSDashboard
               user={user}
               authReady={authReady}
@@ -145,57 +217,112 @@ export default function App() {
               subscriberCount={subscriberCount}
               onRefreshPublic={loadPublicContent}
               onRefreshPushStats={refreshStats}
-              onBackToPublic={() => setViewMode('public')}
+              onBackToPublic={() => selectPortalView('home')}
             />
-          ) : (
-            <>
-              <HeroSection strings={strings.hero} onNavigate={navigateToSection} />
-              <GuidesSection
-                articles={articles}
-                locale={locale}
-                strings={strings.guides}
-                loading={loadingPublic}
-              />
-              <CareToolsSection locale={locale} />
-              <NewsSection
-                news={news}
-                announcements={announcements}
-                locale={locale}
-                strings={strings.news}
-              />
-              <PatientInquirySection locale={locale} strings={strings.inquiry} />
-            </>
+          )}
+
+          {portalView === 'home' && (
+            <HeroSection
+              strings={strings.hero}
+              portalStrings={portalStrings}
+              guidesStrings={strings.guides}
+              newsStrings={strings.news}
+              locale={locale}
+              articles={articles}
+              news={news}
+              onNavigate={selectPortalView}
+              onOpenGuide={handleOpenGuide}
+              onOpenNews={handleOpenNews}
+            />
+          )}
+
+          {portalView === 'guides' && (
+            <GuidesSection
+              articles={articles}
+              locale={locale}
+              strings={strings.guides}
+              portalStrings={portalStrings}
+              loading={loadingPublic}
+              initialArticleId={pendingArticleId}
+              onClearInitialArticle={() => setPendingArticleId(null)}
+              onLocateHospital={handleLocateInMaps}
+            />
+          )}
+
+          {portalView === 'tools' && (
+            <CareToolsSection
+              locale={locale}
+              requestedTab={requestedToolsTab}
+              requestedMapsQuery={requestedMapsQuery}
+            />
+          )}
+
+          {portalView === 'news' && (
+            <NewsSection
+              news={news}
+              announcements={announcements}
+              locale={locale}
+              strings={strings.news}
+              initialNewsId={pendingNewsId}
+              onClearInitialNews={() => setPendingNewsId(null)}
+              onNavigateHash={handleNavigateFromHashUrl}
+            />
+          )}
+
+          {portalView === 'inquiry' && (
+            <PatientInquirySection
+              locale={locale}
+              strings={strings.inquiry}
+              portalStrings={portalStrings}
+              onLocateOffice={() =>
+                handleLocateInMaps('Via Laietana 57 Barcelona Associacio Catalana Hemofilia')
+              }
+            />
           )}
         </main>
 
-        <footer className="bg-[#F3EFE7] border-t border-[#E5DFD3] py-10">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <footer className="bg-white border-t border-slate-200 py-10">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div>
-              <p className="font-serif text-base font-semibold text-[#1C1917]">
+              <p className="font-display text-base font-bold text-slate-900">
                 {strings.footer.entity}
               </p>
-              <p className="text-xs text-[#57534E] mt-0.5">{strings.footer.foundation}</p>
+              <p className="text-xs text-slate-500 mt-0.5">{strings.footer.foundation}</p>
             </div>
-            <div className="text-xs text-[#57534E] md:text-right space-y-1">
+
+            <nav aria-label={portalStrings.footerNavTitle} className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600">
+              <button type="button" onClick={() => selectPortalView('home')} className="hover:text-teal-700 transition-colors">
+                {strings.nav.home}
+              </button>
+              <button type="button" onClick={() => selectPortalView('guides')} className="hover:text-teal-700 transition-colors">
+                {portalStrings.navGuides}
+              </button>
+              <button type="button" onClick={() => selectPortalView('tools')} className="hover:text-teal-700 transition-colors">
+                {portalStrings.navTools}
+              </button>
+              <button type="button" onClick={() => selectPortalView('news')} className="hover:text-teal-700 transition-colors">
+                {strings.nav.news}
+              </button>
+              <button type="button" onClick={() => selectPortalView('inquiry')} className="hover:text-teal-700 transition-colors">
+                {strings.nav.inquiry}
+              </button>
+              <button type="button" onClick={() => selectPortalView('cms')} className="hover:text-teal-700 transition-colors">
+                {strings.nav.cms}
+              </button>
+            </nav>
+
+            <div className="text-xs text-slate-500 lg:text-right space-y-1">
               <p>{strings.footer.rights}</p>
-              <p className="text-[#78716C]">{strings.footer.sourceNote}</p>
+              <p className="text-slate-400">{strings.footer.sourceNote}</p>
             </div>
           </div>
         </footer>
 
         <MobileTabBar
           strings={strings.nav}
-          viewMode={viewMode}
-          activeSection={activeSection}
-          onSelectPublicSection={(id) => {
-            if (viewMode !== 'public') {
-              setViewMode('public');
-              setTimeout(() => navigateToSection(id), 60);
-            } else {
-              navigateToSection(id);
-            }
-          }}
-          onOpenCMS={() => setViewMode('cms')}
+          portalStrings={portalStrings}
+          activeView={portalView}
+          onSelectView={selectPortalView}
         />
 
         <OfflineIndicator label={strings.utility.offlineBadge} />

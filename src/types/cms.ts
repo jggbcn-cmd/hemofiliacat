@@ -1,5 +1,7 @@
 export type LocaleCode = 'ca' | 'es' | 'en' | 'fr' | 'de';
 
+export type PortalView = 'home' | 'guides' | 'tools' | 'news' | 'inquiry' | 'cms';
+
 export const SUPPORTED_LOCALES: Array<{ code: LocaleCode; label: string; nativeName: string }> = [
   { code: 'ca', label: 'CA', nativeName: 'Català' },
   { code: 'es', label: 'ES', nativeName: 'Castellano' },

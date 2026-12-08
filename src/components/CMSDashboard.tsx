@@ -360,7 +360,7 @@ export const CMSDashboard: React.FC<Props> = ({
 
   if (!authReady) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center text-sm text-[#57534E]">
+      <div className="max-w-4xl mx-auto px-4 py-16 text-center text-sm text-slate-600">
         Carregant sessió...
       </div>
     );
@@ -369,15 +369,15 @@ export const CMSDashboard: React.FC<Props> = ({
   if (!user) {
     return (
       <section className="max-w-xl mx-auto px-4 py-16">
-        <div className="bg-white border border-[#E5DFD3] rounded-xl p-8 text-center">
-          <p className="text-xs font-medium tracking-wider text-[#9A3412]">{strings.kicker}</p>
-          <h1 className="mt-2 font-serif text-3xl font-semibold text-[#1C1917]">{strings.title}</h1>
-          <p className="mt-3 text-sm text-[#57534E] leading-relaxed">{strings.signInPrompt}</p>
+        <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
+          <p className="text-xs font-medium tracking-wider text-teal-700">{strings.kicker}</p>
+          <h1 className="mt-2 font-display text-3xl font-semibold text-slate-900">{strings.title}</h1>
+          <p className="mt-3 text-sm text-slate-600 leading-relaxed">{strings.signInPrompt}</p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => void handleSignIn()}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#9A3412] text-white text-sm font-medium hover:bg-[#7C2D12] transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800 transition-colors"
             >
               <LogIn className="w-4 h-4" aria-hidden="true" />
               <span>{strings.signInButton}</span>
@@ -385,7 +385,7 @@ export const CMSDashboard: React.FC<Props> = ({
             <button
               type="button"
               onClick={onBackToPublic}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm font-medium text-[#1C1917] hover:bg-[#F3EFE7]"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 hover:bg-slate-100"
             >
               {strings.backToPublic}
             </button>
@@ -398,14 +398,14 @@ export const CMSDashboard: React.FC<Props> = ({
   if (!isAdmin) {
     return (
       <section className="max-w-xl mx-auto px-4 py-16">
-        <div className="bg-white border border-[#E5DFD3] rounded-xl p-8 text-center">
+        <div className="bg-white border border-slate-200 rounded-xl p-8 text-center">
           <p className="text-sm font-medium text-[#DC2626]">{strings.notAdminNotice}</p>
-          <p className="mt-2 text-xs text-[#57534E] font-mono">{user.email}</p>
+          <p className="mt-2 text-xs text-slate-600 font-mono">{user.email}</p>
           <div className="mt-6 flex justify-center gap-3">
             <button
               type="button"
               onClick={() => void signOut(auth)}
-              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg border border-[#D6CEBE] text-sm font-medium text-[#1C1917]"
+              className="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-900"
             >
               <LogOut className="w-4 h-4" />
               <span>{strings.signOutButton}</span>
@@ -413,7 +413,7 @@ export const CMSDashboard: React.FC<Props> = ({
             <button
               type="button"
               onClick={onBackToPublic}
-              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-[#1C1917] text-white text-sm font-medium"
+              className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium"
             >
               {strings.backToPublic}
             </button>
@@ -425,13 +425,13 @@ export const CMSDashboard: React.FC<Props> = ({
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 pb-24">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E5DFD3]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
         <div>
-          <p className="text-xs font-medium tracking-wider text-[#9A3412]">{strings.kicker}</p>
-          <h1 className="mt-1 font-serif text-2xl sm:text-3xl font-semibold text-[#1C1917]">
+          <p className="text-xs font-medium tracking-wider text-teal-700">{strings.kicker}</p>
+          <h1 className="mt-1 font-display text-2xl sm:text-3xl font-semibold text-slate-900">
             {strings.title}
           </h1>
-          <p className="mt-1 text-sm text-[#57534E]">{strings.subtitle}</p>
+          <p className="mt-1 text-sm text-slate-600">{strings.subtitle}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -439,16 +439,16 @@ export const CMSDashboard: React.FC<Props> = ({
             type="button"
             disabled={seeding}
             onClick={() => void handleSeedContent()}
-            className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg border border-[#D6CEBE] bg-white text-xs font-medium text-[#1C1917] hover:bg-[#F3EFE7] transition-colors"
+            className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-900 hover:bg-slate-100 transition-colors"
           >
-            <Database className="w-3.5 h-3.5 text-[#1E3A8A]" aria-hidden="true" />
+            <Database className="w-3.5 h-3.5 text-blue-700" aria-hidden="true" />
             <span>{seeding ? strings.seeding : strings.seedButton}</span>
           </button>
 
           <button
             type="button"
             onClick={() => void signOut(auth)}
-            className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg border border-[#D6CEBE] bg-white text-xs font-medium text-[#1C1917] hover:bg-[#F3EFE7] transition-colors"
+            className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-900 hover:bg-slate-100 transition-colors"
           >
             <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{strings.signOutButton}</span>
@@ -466,48 +466,48 @@ export const CMSDashboard: React.FC<Props> = ({
         </div>
       )}
 
-      <div className="mt-6 flex flex-wrap items-center gap-1 p-1 bg-[#EFE9DD] rounded-lg w-fit">
+      <div className="mt-6 flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 rounded-lg w-fit">
         <button
           type="button"
           onClick={() => setTab('articles')}
           className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-medium rounded-md transition-colors ${
-            tab === 'articles' ? 'bg-white text-[#1C1917] shadow-sm' : 'text-[#57534E] hover:text-[#1C1917]'
+            tab === 'articles' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <BookOpen className="w-3.5 h-3.5" />
           <span>{strings.tabs.articles}</span>
-          <span className="font-mono tabular-nums text-[#78716C]">({articles.length})</span>
+          <span className="font-mono tabular-nums text-slate-500">({articles.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setTab('news')}
           className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-medium rounded-md transition-colors ${
-            tab === 'news' ? 'bg-white text-[#1C1917] shadow-sm' : 'text-[#57534E] hover:text-[#1C1917]'
+            tab === 'news' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <Newspaper className="w-3.5 h-3.5" />
           <span>{strings.tabs.news}</span>
-          <span className="font-mono tabular-nums text-[#78716C]">({news.length})</span>
+          <span className="font-mono tabular-nums text-slate-500">({news.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setTab('inquiries')}
           className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-medium rounded-md transition-colors ${
-            tab === 'inquiries' ? 'bg-white text-[#1C1917] shadow-sm' : 'text-[#57534E] hover:text-[#1C1917]'
+            tab === 'inquiries' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <Inbox className="w-3.5 h-3.5" />
           <span>{strings.tabs.inquiries}</span>
-          <span className="font-mono tabular-nums text-[#78716C]">({inquiries.length})</span>
+          <span className="font-mono tabular-nums text-slate-500">({inquiries.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setTab('push')}
           className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-medium rounded-md transition-colors ${
-            tab === 'push' ? 'bg-white text-[#1C1917] shadow-sm' : 'text-[#57534E] hover:text-[#1C1917]'
+            tab === 'push' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'
           }`}
         >
           <Bell className="w-3.5 h-3.5" />
@@ -516,7 +516,7 @@ export const CMSDashboard: React.FC<Props> = ({
       </div>
 
       {loadingData ? (
-        <div className="mt-8 h-48 rounded-xl border border-[#E5DFD3] bg-white animate-pulse" />
+        <div className="mt-8 h-48 rounded-xl border border-slate-200 bg-white animate-pulse" />
       ) : null}
 
       {!loadingData && tab === 'articles' && (
@@ -524,11 +524,11 @@ export const CMSDashboard: React.FC<Props> = ({
           {editingArticle ? (
             <form
               onSubmit={(e) => void handleSaveArticle(e)}
-              className="bg-white border border-[#E5DFD3] rounded-xl p-6 space-y-6"
+              className="bg-white border border-slate-200 rounded-xl p-6 space-y-6"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                  <label className="block text-xs font-medium text-slate-900 mb-1">
                     {strings.slug}
                   </label>
                   <input
@@ -538,11 +538,11 @@ export const CMSDashboard: React.FC<Props> = ({
                     onChange={(e) =>
                       setEditingArticle({ ...editingArticle, slug: e.target.value })
                     }
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm font-mono"
+                    className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                  <label className="block text-xs font-medium text-slate-900 mb-1">
                     {strings.category}
                   </label>
                   <select
@@ -553,7 +553,7 @@ export const CMSDashboard: React.FC<Props> = ({
                         category: e.target.value as ArticleCategory,
                       })
                     }
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                    className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                   >
                     {(['disease', 'carriers', 'treatment', 'services'] as ArticleCategory[]).map(
                       (c) => (
@@ -565,7 +565,7 @@ export const CMSDashboard: React.FC<Props> = ({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                  <label className="block text-xs font-medium text-slate-900 mb-1">
                     {strings.imageLabel}
                   </label>
                   <select
@@ -576,7 +576,7 @@ export const CMSDashboard: React.FC<Props> = ({
                         imageKey: e.target.value as ImageKey,
                       })
                     }
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                    className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                   >
                     {IMAGE_KEYS.map((k) => (
                       <option key={k} value={k}>
@@ -587,7 +587,7 @@ export const CMSDashboard: React.FC<Props> = ({
                 </div>
                 <div className="flex items-end gap-4">
                   <div className="flex-1">
-                    <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                    <label className="block text-xs font-medium text-slate-900 mb-1">
                       {strings.order}
                     </label>
                     <input
@@ -601,7 +601,7 @@ export const CMSDashboard: React.FC<Props> = ({
                           order: Number(e.target.value),
                         })
                       }
-                      className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm font-mono tabular-nums"
+                      className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm font-mono tabular-nums"
                     />
                   </div>
                   <label className="inline-flex items-center gap-2 min-h-[40px] cursor-pointer">
@@ -611,7 +611,7 @@ export const CMSDashboard: React.FC<Props> = ({
                       onChange={(e) =>
                         setEditingArticle({ ...editingArticle, published: e.target.checked })
                       }
-                      className="w-4 h-4 accent-[#9A3412]"
+                      className="w-4 h-4 accent-teal-700"
                     />
                     <span className="text-xs font-medium">{strings.published}</span>
                   </label>
@@ -619,7 +619,7 @@ export const CMSDashboard: React.FC<Props> = ({
               </div>
 
               <div>
-                <div className="flex flex-wrap gap-1 p-1 bg-[#EFE9DD] rounded-lg w-fit">
+                <div className="flex flex-wrap gap-1 p-1 bg-slate-200/80 rounded-lg w-fit">
                   {SUPPORTED_LOCALES.map((loc) => (
                     <button
                       key={loc.code}
@@ -627,8 +627,8 @@ export const CMSDashboard: React.FC<Props> = ({
                       onClick={() => setArticleLangTab(loc.code)}
                       className={`min-h-[34px] px-3 py-1 text-xs font-medium rounded-md ${
                         articleLangTab === loc.code
-                          ? 'bg-white text-[#1C1917] shadow-sm'
-                          : 'text-[#57534E]'
+                          ? 'bg-white text-slate-900 shadow-sm'
+                          : 'text-slate-600'
                       }`}
                     >
                       {loc.label} · {loc.nativeName}
@@ -638,7 +638,7 @@ export const CMSDashboard: React.FC<Props> = ({
 
                 <div className="mt-4 space-y-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                    <label className="block text-xs font-medium text-slate-900 mb-1">
                       {strings.titleLabel} ({articleLangTab.toUpperCase()})
                     </label>
                     <input
@@ -657,12 +657,12 @@ export const CMSDashboard: React.FC<Props> = ({
                           },
                         })
                       }
-                      className="w-full min-h-[42px] px-3.5 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                      className="w-full min-h-[42px] px-3.5 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                    <label className="block text-xs font-medium text-slate-900 mb-1">
                       {strings.summaryLabel} ({articleLangTab.toUpperCase()})
                     </label>
                     <textarea
@@ -681,12 +681,12 @@ export const CMSDashboard: React.FC<Props> = ({
                           },
                         })
                       }
-                      className="w-full px-3.5 py-2 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                      className="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                    <label className="block text-xs font-medium text-slate-900 mb-1">
                       {strings.bodyLabel} ({articleLangTab.toUpperCase()})
                     </label>
                     <textarea
@@ -705,7 +705,7 @@ export const CMSDashboard: React.FC<Props> = ({
                           },
                         })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm leading-relaxed"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm leading-relaxed"
                     />
                   </div>
                 </div>
@@ -715,14 +715,14 @@ export const CMSDashboard: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={savingArticle}
-                  className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#9A3412] text-white text-sm font-medium hover:bg-[#7C2D12]"
+                  className="min-h-[44px] px-5 py-2.5 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800"
                 >
                   {savingArticle ? strings.saving : strings.save}
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditingArticle(null)}
-                  className="min-h-[44px] px-4 py-2.5 rounded-lg border border-[#D6CEBE] bg-white text-sm font-medium text-[#1C1917]"
+                  className="min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900"
                 >
                   {strings.cancel}
                 </button>
@@ -737,16 +737,16 @@ export const CMSDashboard: React.FC<Props> = ({
                     setEditingArticle(createEmptyArticle());
                     setIsNewArticle(true);
                   }}
-                  className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-[#9A3412] text-white text-xs font-medium hover:bg-[#7C2D12]"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-teal-700 text-white text-xs font-medium hover:bg-teal-800"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{strings.newArticle}</span>
                 </button>
               </div>
 
-              <div className="bg-white border border-[#E5DFD3] rounded-xl divide-y divide-[#E5DFD3]">
+              <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
                 {articles.length === 0 ? (
-                  <p className="p-6 text-sm text-[#57534E]">
+                  <p className="p-6 text-sm text-slate-600">
                     Firestore encara no té guies importades. Prem «{strings.seedButton}» a dalt per començar.
                   </p>
                 ) : (
@@ -756,7 +756,7 @@ export const CMSDashboard: React.FC<Props> = ({
                       className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div>
-                        <div className="flex items-center gap-2 text-xs text-[#57534E]">
+                        <div className="flex items-center gap-2 text-xs text-slate-600">
                           <span className="font-mono tabular-nums">#{art.order}</span>
                           <span>·</span>
                           <span>{guideStrings.categories[art.category]}</span>
@@ -769,7 +769,7 @@ export const CMSDashboard: React.FC<Props> = ({
                             {art.published ? strings.published : strings.draft}
                           </span>
                         </div>
-                        <h3 className="mt-1 font-serif text-lg font-semibold text-[#1C1917]">
+                        <h3 className="mt-1 font-display text-lg font-semibold text-slate-900">
                           {art.translations[locale]?.title || art.translations.ca.title}
                         </h3>
                       </div>
@@ -781,7 +781,7 @@ export const CMSDashboard: React.FC<Props> = ({
                             setEditingArticle(art);
                             setIsNewArticle(false);
                           }}
-                          className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-xs font-medium text-[#1C1917] hover:bg-[#F3EFE7]"
+                          className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-xs font-medium text-slate-900 hover:bg-slate-100"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                           <span>{strings.edit}</span>
@@ -789,7 +789,7 @@ export const CMSDashboard: React.FC<Props> = ({
                         <button
                           type="button"
                           onClick={() => void handleDeleteArticle(art.id)}
-                          className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-lg border border-[#E5DFD3] text-[#DC2626] hover:bg-[#FEF2F2]"
+                          className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-lg border border-slate-200 text-[#DC2626] hover:bg-[#FEF2F2]"
                           aria-label={strings.delete}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -809,11 +809,11 @@ export const CMSDashboard: React.FC<Props> = ({
           {editingNews ? (
             <form
               onSubmit={(e) => void handleSaveNews(e)}
-              className="bg-white border border-[#E5DFD3] rounded-xl p-6 space-y-6"
+              className="bg-white border border-slate-200 rounded-xl p-6 space-y-6"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                  <label className="block text-xs font-medium text-slate-900 mb-1">
                     {strings.category}
                   </label>
                   <select
@@ -824,7 +824,7 @@ export const CMSDashboard: React.FC<Props> = ({
                         category: e.target.value as NewsCategory,
                       })
                     }
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                    className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                   >
                     {(['event', 'grants', 'community', 'research'] as NewsCategory[]).map((c) => (
                       <option key={c} value={c}>
@@ -835,7 +835,7 @@ export const CMSDashboard: React.FC<Props> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                  <label className="block text-xs font-medium text-slate-900 mb-1">
                     {strings.publishedDate}
                   </label>
                   <input
@@ -844,12 +844,12 @@ export const CMSDashboard: React.FC<Props> = ({
                     onChange={(e) =>
                       setEditingNews({ ...editingNews, publishedDate: e.target.value })
                     }
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm font-mono tabular-nums"
+                    className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm font-mono tabular-nums"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                  <label className="block text-xs font-medium text-slate-900 mb-1">
                     {strings.imageLabel}
                   </label>
                   <select
@@ -860,7 +860,7 @@ export const CMSDashboard: React.FC<Props> = ({
                         imageKey: e.target.value as ImageKey,
                       })
                     }
-                    className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                    className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                   >
                     {IMAGE_KEYS.map((k) => (
                       <option key={k} value={k}>
@@ -878,7 +878,7 @@ export const CMSDashboard: React.FC<Props> = ({
                       onChange={(e) =>
                         setEditingNews({ ...editingNews, featured: e.target.checked })
                       }
-                      className="w-4 h-4 accent-[#9A3412]"
+                      className="w-4 h-4 accent-teal-700"
                     />
                     <span className="text-xs font-medium">{strings.featured}</span>
                   </label>
@@ -889,7 +889,7 @@ export const CMSDashboard: React.FC<Props> = ({
                       onChange={(e) =>
                         setEditingNews({ ...editingNews, published: e.target.checked })
                       }
-                      className="w-4 h-4 accent-[#9A3412]"
+                      className="w-4 h-4 accent-teal-700"
                     />
                     <span className="text-xs font-medium">{strings.published}</span>
                   </label>
@@ -897,7 +897,7 @@ export const CMSDashboard: React.FC<Props> = ({
               </div>
 
               <div>
-                <div className="flex flex-wrap gap-1 p-1 bg-[#EFE9DD] rounded-lg w-fit">
+                <div className="flex flex-wrap gap-1 p-1 bg-slate-200/80 rounded-lg w-fit">
                   {SUPPORTED_LOCALES.map((loc) => (
                     <button
                       key={loc.code}
@@ -905,8 +905,8 @@ export const CMSDashboard: React.FC<Props> = ({
                       onClick={() => setNewsLangTab(loc.code)}
                       className={`min-h-[34px] px-3 py-1 text-xs font-medium rounded-md ${
                         newsLangTab === loc.code
-                          ? 'bg-white text-[#1C1917] shadow-sm'
-                          : 'text-[#57534E]'
+                          ? 'bg-white text-slate-900 shadow-sm'
+                          : 'text-slate-600'
                       }`}
                     >
                       {loc.label} · {loc.nativeName}
@@ -916,7 +916,7 @@ export const CMSDashboard: React.FC<Props> = ({
 
                 <div className="mt-4 space-y-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                    <label className="block text-xs font-medium text-slate-900 mb-1">
                       {strings.titleLabel} ({newsLangTab.toUpperCase()})
                     </label>
                     <input
@@ -935,12 +935,12 @@ export const CMSDashboard: React.FC<Props> = ({
                           },
                         })
                       }
-                      className="w-full min-h-[42px] px-3.5 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                      className="w-full min-h-[42px] px-3.5 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                    <label className="block text-xs font-medium text-slate-900 mb-1">
                       {strings.excerptLabel} ({newsLangTab.toUpperCase()})
                     </label>
                     <textarea
@@ -959,12 +959,12 @@ export const CMSDashboard: React.FC<Props> = ({
                           },
                         })
                       }
-                      className="w-full px-3.5 py-2 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                      className="w-full px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                    <label className="block text-xs font-medium text-slate-900 mb-1">
                       {strings.bodyLabel} ({newsLangTab.toUpperCase()})
                     </label>
                     <textarea
@@ -983,7 +983,7 @@ export const CMSDashboard: React.FC<Props> = ({
                           },
                         })
                       }
-                      className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm leading-relaxed"
+                      className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm leading-relaxed"
                     />
                   </div>
                 </div>
@@ -994,9 +994,9 @@ export const CMSDashboard: React.FC<Props> = ({
                   type="checkbox"
                   checked={pushOnPublish}
                   onChange={(e) => setPushOnPublish(e.target.checked)}
-                  className="w-4 h-4 accent-[#1E3A8A]"
+                  className="w-4 h-4 accent-blue-700"
                 />
-                <span className="text-xs font-medium text-[#1C1917]">
+                <span className="text-xs font-medium text-slate-900">
                   {strings.sendPushOnPublish}
                 </span>
               </label>
@@ -1005,14 +1005,14 @@ export const CMSDashboard: React.FC<Props> = ({
                 <button
                   type="submit"
                   disabled={savingNews}
-                  className="min-h-[44px] px-5 py-2.5 rounded-lg bg-[#9A3412] text-white text-sm font-medium hover:bg-[#7C2D12]"
+                  className="min-h-[44px] px-5 py-2.5 rounded-lg bg-teal-700 text-white text-sm font-medium hover:bg-teal-800"
                 >
                   {savingNews ? strings.saving : strings.save}
                 </button>
                 <button
                   type="button"
                   onClick={() => setEditingNews(null)}
-                  className="min-h-[44px] px-4 py-2.5 rounded-lg border border-[#D6CEBE] bg-white text-sm font-medium text-[#1C1917]"
+                  className="min-h-[44px] px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900"
                 >
                   {strings.cancel}
                 </button>
@@ -1027,16 +1027,16 @@ export const CMSDashboard: React.FC<Props> = ({
                     setEditingNews(createEmptyNews());
                     setIsNewNews(true);
                   }}
-                  className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-[#9A3412] text-white text-xs font-medium hover:bg-[#7C2D12]"
+                  className="inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg bg-teal-700 text-white text-xs font-medium hover:bg-teal-800"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{strings.newNews}</span>
                 </button>
               </div>
 
-              <div className="bg-white border border-[#E5DFD3] rounded-xl divide-y divide-[#E5DFD3]">
+              <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
                 {news.length === 0 ? (
-                  <p className="p-6 text-sm text-[#57534E]">
+                  <p className="p-6 text-sm text-slate-600">
                     Firestore encara no té novetats importades. Prem «{strings.seedButton}» a dalt per començar.
                   </p>
                 ) : (
@@ -1046,7 +1046,7 @@ export const CMSDashboard: React.FC<Props> = ({
                       className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
                     >
                       <div>
-                        <div className="flex items-center gap-2 text-xs text-[#57534E]">
+                        <div className="flex items-center gap-2 text-xs text-slate-600">
                           <time className="font-mono tabular-nums">{item.publishedDate}</time>
                           <span>·</span>
                           <span>{newsStrings.categories[item.category]}</span>
@@ -1059,7 +1059,7 @@ export const CMSDashboard: React.FC<Props> = ({
                             {item.published ? strings.published : strings.draft}
                           </span>
                         </div>
-                        <h3 className="mt-1 font-serif text-lg font-semibold text-[#1C1917]">
+                        <h3 className="mt-1 font-display text-lg font-semibold text-slate-900">
                           {item.translations[locale]?.title || item.translations.ca.title}
                         </h3>
                       </div>
@@ -1071,7 +1071,7 @@ export const CMSDashboard: React.FC<Props> = ({
                             setEditingNews(item);
                             setIsNewNews(false);
                           }}
-                          className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-xs font-medium text-[#1C1917] hover:bg-[#F3EFE7]"
+                          className="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-lg border border-slate-300 bg-slate-50 text-xs font-medium text-slate-900 hover:bg-slate-100"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                           <span>{strings.edit}</span>
@@ -1079,7 +1079,7 @@ export const CMSDashboard: React.FC<Props> = ({
                         <button
                           type="button"
                           onClick={() => void handleDeleteNews(item.id)}
-                          className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-lg border border-[#E5DFD3] text-[#DC2626] hover:bg-[#FEF2F2]"
+                          className="inline-flex items-center justify-center min-h-[40px] min-w-[40px] rounded-lg border border-slate-200 text-[#DC2626] hover:bg-[#FEF2F2]"
                           aria-label={strings.delete}
                         >
                           <Trash2 className="w-4 h-4" />
@@ -1095,9 +1095,9 @@ export const CMSDashboard: React.FC<Props> = ({
       )}
 
       {!loadingData && tab === 'inquiries' && (
-        <div className="mt-8 bg-white border border-[#E5DFD3] rounded-xl divide-y divide-[#E5DFD3]">
+        <div className="mt-8 bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
           {inquiries.length === 0 ? (
-            <p className="p-8 text-sm text-[#57534E]">{strings.inquiriesEmpty}</p>
+            <p className="p-8 text-sm text-slate-600">{strings.inquiriesEmpty}</p>
           ) : (
             inquiries.map((inq) => {
               const draft = inquiryEdits[inq.id] || {
@@ -1108,26 +1108,26 @@ export const CMSDashboard: React.FC<Props> = ({
                 <div key={inq.id} className="p-6 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div>
-                      <p className="text-base font-semibold text-[#1C1917]">{inq.fullName}</p>
-                      <p className="text-xs text-[#57534E] font-mono">
+                      <p className="text-base font-semibold text-slate-900">{inq.fullName}</p>
+                      <p className="text-xs text-slate-600 font-mono">
                         {inq.email}
                         {inq.phone ? ` · ${inq.phone}` : ''} · {inq.language.toUpperCase()}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-xs font-medium text-[#9A3412]">
+                      <span className="text-xs font-medium text-teal-700">
                         {inquiryStrings.topics[inq.topic]}
                       </span>
                       <button
                         type="button"
                         disabled={triageBusyId === inq.id}
                         onClick={() => void handleAnalyzeInquiryTriage(inq)}
-                        className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-xs font-medium text-[#1C1917] hover:bg-[#F3EFE7] disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 rounded-lg border border-slate-300 bg-slate-50 text-xs font-medium text-slate-900 hover:bg-slate-100 disabled:opacity-50"
                       >
                         {triageBusyId === inq.id ? (
-                          <Loader2 className="w-3.5 h-3.5 animate-spin text-[#9A3412]" />
+                          <Loader2 className="w-3.5 h-3.5 animate-spin text-teal-700" />
                         ) : (
-                          <SlidersHorizontal className="w-3.5 h-3.5 text-[#9A3412]" />
+                          <SlidersHorizontal className="w-3.5 h-3.5 text-teal-700" />
                         )}
                         <span>
                           {triageBusyId === inq.id
@@ -1138,7 +1138,7 @@ export const CMSDashboard: React.FC<Props> = ({
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#292524] leading-relaxed bg-[#FBF9F5] border border-[#E5DFD3] rounded-lg p-4 whitespace-pre-line">
+                  <p className="text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200 rounded-lg p-4 whitespace-pre-line">
                     {inq.message}
                   </p>
 
@@ -1149,12 +1149,12 @@ export const CMSDashboard: React.FC<Props> = ({
                   )}
 
                   {triageByInquiry[inq.id] && (
-                    <div className="rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] p-4 space-y-2.5 text-xs">
+                    <div className="rounded-lg border border-slate-300 bg-slate-50 p-4 space-y-2.5 text-xs">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-[#1C1917]">
+                        <span className="font-semibold text-slate-900">
                           {triageStrings.heading}
                         </span>
-                        <span className="font-mono text-[#57534E] tabular-nums">
+                        <span className="font-mono text-slate-600 tabular-nums">
                           {triageStrings.priorityScoreLabel}:{' '}
                           {triageByInquiry[inq.id].priorityRubric.score.toFixed(2)} ·{' '}
                           {triageStrings.urgentProbLabel}:{' '}
@@ -1167,10 +1167,10 @@ export const CMSDashboard: React.FC<Props> = ({
                           <span>{triageStrings.urgentAlertTitle}</span>
                         </div>
                       )}
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[#57534E]">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-slate-600">
                         <span>
                           {triageStrings.recommendedTopicLabel}:{' '}
-                          <strong className="text-[#1C1917]">
+                          <strong className="text-slate-900">
                             {triageByInquiry[inq.id].recommendedTopic.choice}
                           </strong>{' '}
                           ({Math.round(triageByInquiry[inq.id].recommendedTopic.confidence * 100)}%)
@@ -1192,7 +1192,7 @@ export const CMSDashboard: React.FC<Props> = ({
                               [inq.id]: { ...draft, adminNotes: merged },
                             });
                           }}
-                          className="text-[#9A3412] font-medium underline underline-offset-2"
+                          className="text-teal-700 font-medium underline underline-offset-2"
                         >
                           {triageStrings.applyToNotesButton}
                         </button>
@@ -1202,7 +1202,7 @@ export const CMSDashboard: React.FC<Props> = ({
 
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
                     <div className="md:col-span-3">
-                      <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                      <label className="block text-xs font-medium text-slate-900 mb-1">
                         {strings.statusLabel}
                       </label>
                       <select
@@ -1216,7 +1216,7 @@ export const CMSDashboard: React.FC<Props> = ({
                             },
                           })
                         }
-                        className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                        className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                       >
                         {(['new', 'in_review', 'answered'] as InquiryStatus[]).map((st) => (
                           <option key={st} value={st}>
@@ -1227,7 +1227,7 @@ export const CMSDashboard: React.FC<Props> = ({
                     </div>
 
                     <div className="md:col-span-6">
-                      <label className="block text-xs font-medium text-[#1C1917] mb-1">
+                      <label className="block text-xs font-medium text-slate-900 mb-1">
                         {strings.adminNotesLabel}
                       </label>
                       <input
@@ -1243,7 +1243,7 @@ export const CMSDashboard: React.FC<Props> = ({
                             },
                           })
                         }
-                        className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                        className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm"
                       />
                     </div>
 
@@ -1251,7 +1251,7 @@ export const CMSDashboard: React.FC<Props> = ({
                       <button
                         type="button"
                         onClick={() => void handleSaveInquiry(inq.id)}
-                        className="w-full min-h-[40px] px-4 py-2 rounded-lg bg-[#1C1917] text-white text-xs font-medium hover:bg-[#292524]"
+                        className="w-full min-h-[40px] px-4 py-2 rounded-lg bg-slate-900 text-white text-xs font-medium hover:bg-slate-800"
                       >
                         {strings.updateInquiry}
                       </button>
@@ -1268,25 +1268,25 @@ export const CMSDashboard: React.FC<Props> = ({
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <form
             onSubmit={(e) => void handleSendPushForm(e)}
-            className="lg:col-span-7 bg-white border border-[#E5DFD3] rounded-xl p-6 space-y-5"
+            className="lg:col-span-7 bg-white border border-slate-200 rounded-xl p-6 space-y-5"
           >
-            <div className="flex items-center justify-between pb-4 border-b border-[#E5DFD3]">
-              <h2 className="font-serif text-xl font-semibold text-[#1C1917]">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-200">
+              <h2 className="font-display text-xl font-semibold text-slate-900">
                 {strings.tabs.push}
               </h2>
-              <span className="font-mono text-xs text-[#1E3A8A] tabular-nums">
+              <span className="font-mono text-xs text-blue-700 tabular-nums">
                 {strings.pushSubscribersCount}: {subscriberCount}
               </span>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+              <label className="block text-xs font-medium text-slate-900 mb-1">
                 {strings.pushTargetLabel}
               </label>
               <select
                 value={pushTarget}
                 onChange={(e) => setPushTarget(e.target.value as 'all' | LocaleCode)}
-                className="w-full min-h-[42px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                className="w-full min-h-[42px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm"
               >
                 <option value="all">{strings.pushAllLanguages}</option>
                 {SUPPORTED_LOCALES.map((loc) => (
@@ -1298,7 +1298,7 @@ export const CMSDashboard: React.FC<Props> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+              <label className="block text-xs font-medium text-slate-900 mb-1">
                 {strings.pushTitleLabel} *
               </label>
               <input
@@ -1307,12 +1307,12 @@ export const CMSDashboard: React.FC<Props> = ({
                 maxLength={120}
                 value={pushTitle}
                 onChange={(e) => setPushTitle(e.target.value)}
-                className="w-full min-h-[42px] px-3.5 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                className="w-full min-h-[42px] px-3.5 rounded-lg border border-slate-300 bg-slate-50 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+              <label className="block text-xs font-medium text-slate-900 mb-1">
                 {strings.pushBodyLabel} *
               </label>
               <textarea
@@ -1321,12 +1321,12 @@ export const CMSDashboard: React.FC<Props> = ({
                 maxLength={500}
                 value={pushBody}
                 onChange={(e) => setPushBody(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 bg-slate-50 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#1C1917] mb-1">
+              <label className="block text-xs font-medium text-slate-900 mb-1">
                 {strings.pushUrlLabel}
               </label>
               <input
@@ -1334,36 +1334,36 @@ export const CMSDashboard: React.FC<Props> = ({
                 maxLength={200}
                 value={pushUrl}
                 onChange={(e) => setPushUrl(e.target.value)}
-                className="w-full min-h-[40px] px-3 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm font-mono"
+                className="w-full min-h-[40px] px-3 rounded-lg border border-slate-300 bg-slate-50 text-sm font-mono"
               />
             </div>
 
             <button
               type="submit"
               disabled={sendingPush}
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#1E3A8A] text-white text-sm font-medium hover:bg-[#1E40AF]"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-blue-700 text-white text-sm font-medium hover:bg-blue-800"
             >
               <Send className="w-4 h-4" />
               <span>{sendingPush ? strings.pushSending : strings.pushSendButton}</span>
             </button>
           </form>
 
-          <div className="lg:col-span-5 bg-white border border-[#E5DFD3] rounded-xl p-6">
-            <h3 className="font-serif text-lg font-semibold text-[#1C1917] pb-3 border-b border-[#E5DFD3]">
+          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6">
+            <h3 className="font-display text-lg font-semibold text-slate-900 pb-3 border-b border-slate-200">
               {strings.pushHistoryTitle}
             </h3>
             {announcements.length === 0 ? (
-              <p className="mt-4 text-sm text-[#57534E]">—</p>
+              <p className="mt-4 text-sm text-slate-600">—</p>
             ) : (
-              <ul className="mt-4 divide-y divide-[#E5DFD3]">
+              <ul className="mt-4 divide-y divide-slate-200">
                 {announcements.map((a) => (
                   <li key={a.id} className="py-3 first:pt-0 last:pb-0">
-                    <div className="flex items-center justify-between text-xs font-mono text-[#78716C]">
+                    <div className="flex items-center justify-between text-xs font-mono text-slate-500">
                       <span>{a.targetLanguage.toUpperCase()}</span>
                       <span className="tabular-nums">{a.sentCount} env.</span>
                     </div>
-                    <p className="mt-1 text-sm font-semibold text-[#1C1917]">{a.title}</p>
-                    <p className="mt-0.5 text-xs text-[#57534E]">{a.body}</p>
+                    <p className="mt-1 text-sm font-semibold text-slate-900">{a.title}</p>
+                    <p className="mt-0.5 text-xs text-slate-600">{a.body}</p>
                   </li>
                 ))}
               </ul>

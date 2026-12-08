@@ -16,9 +16,9 @@ export const EditorialImage: React.FC<Props> = ({ imageKey, alt, className = '' 
   if (failed) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#F3EFE7] to-[#E5DFD3] text-[#78716C] p-6 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 text-slate-500 p-6 ${className}`}
       >
-        <BookOpen className="w-8 h-8 text-[#9A3412]/70" aria-hidden="true" />
+        <BookOpen className="w-8 h-8 text-teal-700/70" aria-hidden="true" />
         <p className="mt-2 text-xs text-center max-w-[22ch]">{alt || info.alt}</p>
       </div>
     );

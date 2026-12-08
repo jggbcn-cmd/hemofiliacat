@@ -1,6 +1,33 @@
 import { AllowedChatModel, ChatRolePreset, LocaleCode } from '../types/cms';
 
+export interface PortalHubStrings {
+  navTools: string;
+  navGuides: string;
+  directoryHeading: string;
+  directoryCards: {
+    guidesTitle: string;
+    guidesDesc: string;
+    guidesAction: string;
+    toolsTitle: string;
+    toolsDesc: string;
+    toolsAction: string;
+    newsTitle: string;
+    newsDesc: string;
+    newsAction: string;
+    inquiryTitle: string;
+    inquiryDesc: string;
+    inquiryAction: string;
+  };
+  latestGuidesTitle: string;
+  latestNewsTitle: string;
+  openAll: string;
+  locateHospitalAction: string;
+  locateOfficeAction: string;
+  footerNavTitle: string;
+}
+
 export interface ToolsUIStrings {
+  portal: PortalHubStrings;
   sectionKicker: string;
   sectionTitle: string;
   sectionSubtitle: string;
@@ -71,6 +98,31 @@ export interface ToolsUIStrings {
 
 export const TOOLS_TRANSLATIONS: Record<LocaleCode, ToolsUIStrings> = {
   ca: {
+    portal: {
+      navTools: 'Eines',
+      navGuides: 'Guies',
+      directoryHeading: 'Accés directe als serveis del portal',
+      directoryCards: {
+        guidesTitle: 'Guies mèdiques i serveis',
+        guidesDesc: 'Informació clínica sobre hemofília A i B, consell per a portadores, tractaments i fisioteràpia.',
+        guidesAction: 'Explorar guies',
+        toolsTitle: 'Assistent, XUEC i intèrpret',
+        toolsDesc: 'Xat educatiu multilingüe, localitzador d’hospitals XUEC amb Google Maps i traductor de veu.',
+        toolsAction: 'Obrir eines',
+        newsTitle: 'Novetats i avisos',
+        newsDesc: 'Beque d’estudi, jornades d’actualització mèdica, colònies i comunicats recents.',
+        newsAction: 'Veure novetats',
+        inquiryTitle: 'Consultes a pacients',
+        inquiryDesc: 'Atenció confidencial directa amb l’equip de l’ACH i avaluació prèvia de prioritat.',
+        inquiryAction: 'Enviar consulta',
+      },
+      latestGuidesTitle: 'Guies destacades',
+      latestNewsTitle: 'Darrera actualitat',
+      openAll: 'Veure-ho tot',
+      locateHospitalAction: 'Veure al localitzador Maps',
+      locateOfficeAction: 'Localitzar seu a Google Maps',
+      footerNavTitle: 'Seccions',
+    },
     sectionKicker: 'Eines d’orientació i accessibilitat',
     sectionTitle: 'Assistent multilingüe, localitzador XUEC i intèrpret de veu',
     sectionSubtitle:
@@ -162,6 +214,31 @@ export const TOOLS_TRANSLATIONS: Record<LocaleCode, ToolsUIStrings> = {
     },
   },
   es: {
+    portal: {
+      navTools: 'Herramientas',
+      navGuides: 'Guías',
+      directoryHeading: 'Acceso directo a los servicios del portal',
+      directoryCards: {
+        guidesTitle: 'Guías médicas y servicios',
+        guidesDesc: 'Información clínica sobre hemofilia A y B, consejo genético, tratamientos y fisioterapia.',
+        guidesAction: 'Explorar guías',
+        toolsTitle: 'Asistente, XUEC e intérprete',
+        toolsDesc: 'Chat informativo multilingüe, localizador de hospitales XUEC en Maps y traductor por voz.',
+        toolsAction: 'Abrir herramientas',
+        newsTitle: 'Novedades y avisos',
+        newsDesc: 'Becas de estudio, jornadas científicas, colonias de verano y comunicados recientes.',
+        newsAction: 'Ver novedades',
+        inquiryTitle: 'Consultas a pacientes',
+        inquiryDesc: 'Atención confidencial directa con el equipo de la ACH y evaluación previa de prioridad.',
+        inquiryAction: 'Enviar consulta',
+      },
+      latestGuidesTitle: 'Guías destacadas',
+      latestNewsTitle: 'Última actualidad',
+      openAll: 'Ver todo',
+      locateHospitalAction: 'Ver en el localizador Maps',
+      locateOfficeAction: 'Localizar sede en Google Maps',
+      footerNavTitle: 'Secciones',
+    },
     sectionKicker: 'Herramientas de orientación y accesibilidad',
     sectionTitle: 'Asistente multilingüe, localizador XUEC e intérprete de voz',
     sectionSubtitle:
@@ -245,7 +322,7 @@ export const TOOLS_TRANSLATIONS: Record<LocaleCode, ToolsUIStrings> = {
       urgentAlertTitle: 'Posible señal clínica urgente detectada',
       urgentAlertDesc:
         'Si existe sangrado activo, traumatismo o dolor articular intenso, acude o llama de inmediato a urgencias de tu unidad de hematología XUEC o al 112/061.',
-      urgentProbLabel: 'Riesgo clínico urgente',
+      urgentProbLabel: 'Risc clínico urgente',
       recommendedTopicLabel: 'Ámbito recomendado',
       priorityScoreLabel: 'Nivel de prioridad (0–3)',
       confidenceLabel: 'Confianza',
@@ -253,6 +330,31 @@ export const TOOLS_TRANSLATIONS: Record<LocaleCode, ToolsUIStrings> = {
     },
   },
   en: {
+    portal: {
+      navTools: 'Tools',
+      navGuides: 'Guides',
+      directoryHeading: 'Direct access across the portal',
+      directoryCards: {
+        guidesTitle: 'Medical guides & services',
+        guidesDesc: 'Clinical guides on hemophilia A & B, carrier counseling, prophylaxis, and physiotherapy.',
+        guidesAction: 'Explore guides',
+        toolsTitle: 'Assistant, XUEC Maps & voice',
+        toolsDesc: 'Multilingual chat assistant, XUEC hospital locator via Google Maps, and live voice translator.',
+        toolsAction: 'Open tools',
+        newsTitle: 'News & announcements',
+        newsDesc: 'Study grants, clinical symposia, summer camps, and verified push broadcasts.',
+        newsAction: 'View news',
+        inquiryTitle: 'Patient inquiries',
+        inquiryDesc: 'Confidential direct support from ACH staff with calibrated priority triage.',
+        inquiryAction: 'Send inquiry',
+      },
+      latestGuidesTitle: 'Featured guides',
+      latestNewsTitle: 'Latest updates',
+      openAll: 'View all',
+      locateHospitalAction: 'Open in Maps locator',
+      locateOfficeAction: 'Locate office on Google Maps',
+      footerNavTitle: 'Sections',
+    },
     sectionKicker: 'Guidance & accessibility tools',
     sectionTitle: 'Multilingual assistant, XUEC hospital locator & live voice interpreter',
     sectionSubtitle:
@@ -344,6 +446,31 @@ export const TOOLS_TRANSLATIONS: Record<LocaleCode, ToolsUIStrings> = {
     },
   },
   fr: {
+    portal: {
+      navTools: 'Outils',
+      navGuides: 'Guides',
+      directoryHeading: 'Accès direct aux services du portail',
+      directoryCards: {
+        guidesTitle: 'Guides médicaux et services',
+        guidesDesc: 'Fiches cliniques sur l’hémophilie A et B, conductrices, prophylaxie et kinésithérapie.',
+        guidesAction: 'Explorer les guides',
+        toolsTitle: 'Assistant, XUEC et interprète',
+        toolsDesc: 'Chat éducatif multilingue, recherche d’hôpitaux XUEC sur Maps et traduction vocale.',
+        toolsAction: 'Ouvrir les outils',
+        newsTitle: 'Actualités et alertes',
+        newsDesc: 'Bourses d’études, colloques médicaux, séjours d’été et communiqués récents.',
+        newsAction: 'Voir les actualités',
+        inquiryTitle: 'Demandes des patients',
+        inquiryDesc: 'Écoute confidentielle avec l’équipe de l’ACH et évaluation calibrée de priorité.',
+        inquiryAction: 'Envoyer une demande',
+      },
+      latestGuidesTitle: 'Guides à la une',
+      latestNewsTitle: 'Dernières actualités',
+      openAll: 'Tout voir',
+      locateHospitalAction: 'Voir dans Maps',
+      locateOfficeAction: 'Localiser le siège sur Google Maps',
+      footerNavTitle: 'Sections',
+    },
     sectionKicker: 'Outils d’orientation et d’accessibilité',
     sectionTitle: 'Assistant multilingue, localisateur XUEC et interprète vocal',
     sectionSubtitle:
@@ -435,6 +562,31 @@ export const TOOLS_TRANSLATIONS: Record<LocaleCode, ToolsUIStrings> = {
     },
   },
   de: {
+    portal: {
+      navTools: 'Tools',
+      navGuides: 'Leitfäden',
+      directoryHeading: 'Direktzugriff auf alle Portalbereiche',
+      directoryCards: {
+        guidesTitle: 'Medizinische Leitfäden',
+        guidesDesc: 'Fachartikel zu Hämophilie A und B, Konduktorinnen, Prophylaxe und Physiotherapie.',
+        guidesAction: 'Leitfäden öffnen',
+        toolsTitle: 'Assistent, XUEC & Dolmetscher',
+        toolsDesc: 'Mehrsprachiger Chat-Assistent, XUEC-Kliniksuche per Maps und Live-Sprachübersetzung.',
+        toolsAction: 'Tools öffnen',
+        newsTitle: 'Aktuelles & Hinweise',
+        newsDesc: 'Stipendien, medizinische Fachtagungen, Sommercamps und aktuelle Meldungen.',
+        newsAction: 'Aktuelles ansehen',
+        inquiryTitle: 'Patientenanfragen',
+        inquiryDesc: 'Vertrauliche Direktberatung mit kalibrierter Prioritätsbewertung.',
+        inquiryAction: 'Anfrage senden',
+      },
+      latestGuidesTitle: 'Ausgewählte Leitfäden',
+      latestNewsTitle: 'Aktuelle Meldungen',
+      openAll: 'Alle ansehen',
+      locateHospitalAction: 'In Maps-Suche öffnen',
+      locateOfficeAction: 'Standort in Google Maps suchen',
+      footerNavTitle: 'Bereiche',
+    },
     sectionKicker: 'Orientierungs- und Barrierefreiheitstools',
     sectionTitle: 'Mehrsprachiger Assistent, XUEC-Finder & Echtzeit-Dolmetscher',
     sectionSubtitle:

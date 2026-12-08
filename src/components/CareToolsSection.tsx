@@ -21,11 +21,13 @@ import {
   SUPPORTED_LOCALES,
 } from '../types/cms';
 
+export type CareToolTab = 'chat' | 'maps' | 'live';
+
 interface Props {
   locale: LocaleCode;
+  requestedTab?: CareToolTab | null;
+  requestedMapsQuery?: { query: string; nonce: number } | null;
 }
-
-type ToolTab = 'chat' | 'maps' | 'live';
 
 function float32ToPcm16Base64(float32: Float32Array): string {
   const buffer = new ArrayBuffer(float32.length * 2);
@@ -59,9 +61,13 @@ function pcm16Base64ToFloat32(base64: string): Float32Array<ArrayBuffer> {
   return float32;
 }
 
-export const CareToolsSection: React.FC<Props> = ({ locale }) => {
+export const CareToolsSection: React.FC<Props> = ({
+  locale,
+  requestedTab,
+  requestedMapsQuery,
+}) => {
   const t = TOOLS_TRANSLATIONS[locale];
-  const [activeTab, setActiveTab] = useState<ToolTab>('chat');
+  const [activeTab, setActiveTab] = useState<CareToolTab>('chat');
 
   // --- Multi-turn Chat state ---
   const [rolePreset, setRolePreset] = useState<ChatRolePreset>('clinical_guide');
@@ -183,7 +189,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
 
   const runMapsSearch = async (queryOverride?: string) => {
     const q = (queryOverride ?? mapsQuery).trim();
-    if (q.length < 2 || mapsBusy) return;
+    if (q.length < 2) return;
     if (queryOverride) setMapsQuery(queryOverride);
     setMapsBusy(true);
     setMapsError(null);
@@ -214,6 +220,20 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
       setMapsBusy(false);
     }
   };
+
+  useEffect(() => {
+    if (requestedTab) {
+      setActiveTab(requestedTab);
+    }
+  }, [requestedTab]);
+
+  useEffect(() => {
+    if (requestedMapsQuery && requestedMapsQuery.query) {
+      setActiveTab('maps');
+      void runMapsSearch(requestedMapsQuery.query);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requestedMapsQuery?.nonce]);
 
   // --- Live Speech-to-Speech Translation state ---
   const [liveTargetLang, setLiveTargetLang] = useState<LocaleCode>(
@@ -409,17 +429,17 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
   };
 
   return (
-    <section id="eines" className="py-14 lg:py-20 bg-white border-b border-[#E5DFD3]">
+    <section className="py-10 lg:py-16 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E5DFD3]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-slate-200">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-wider text-[#9A3412]">
+            <p className="text-xs font-semibold tracking-wider uppercase text-teal-700">
               {t.sectionKicker}
             </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#1C1917]">
+            <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-slate-900">
               {t.sectionTitle}
-            </h2>
-            <p className="mt-3 text-base text-[#57534E] leading-relaxed">
+            </h1>
+            <p className="mt-3 text-base text-slate-600 leading-relaxed">
               {t.sectionSubtitle}
             </p>
           </div>
@@ -427,17 +447,17 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
           <div
             role="tablist"
             aria-label={t.sectionKicker}
-            className="flex flex-wrap items-center gap-1 p-1 bg-[#EFE9DD] rounded-lg self-start lg:self-auto"
+            className="flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 rounded-xl self-start lg:self-auto"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'chat'}
               onClick={() => setActiveTab('chat')}
-              className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 activeTab === 'chat'
-                  ? 'bg-white text-[#1C1917] shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
@@ -449,10 +469,10 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
               role="tab"
               aria-selected={activeTab === 'maps'}
               onClick={() => setActiveTab('maps')}
-              className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 activeTab === 'maps'
-                  ? 'bg-white text-[#1C1917] shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
@@ -464,10 +484,10 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
               role="tab"
               aria-selected={activeTab === 'live'}
               onClick={() => setActiveTab('live')}
-              className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap ${
                 activeTab === 'live'
-                  ? 'bg-white text-[#1C1917] shadow-sm'
-                  : 'text-[#57534E] hover:text-[#1C1917]'
+                  ? 'bg-white text-slate-900 shadow-sm'
+                  : 'text-slate-600 hover:text-slate-900'
               }`}
             >
               <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
@@ -479,12 +499,12 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
         {/* TAB 1: Multi-Turn Chatbot */}
         {activeTab === 'chat' && (
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4 space-y-5 bg-[#FBF9F5] border border-[#E5DFD3] rounded-xl p-6">
+            <div className="lg:col-span-4 space-y-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
+                <h2 className="font-display text-xl font-bold text-slate-900">
                   {t.chat.title}
-                </h3>
-                <p className="mt-1.5 text-sm text-[#57534E] leading-relaxed">
+                </h2>
+                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
                   {t.chat.subtitle}
                 </p>
               </div>
@@ -492,7 +512,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
               <div>
                 <label
                   htmlFor="chat-role"
-                  className="block text-xs font-medium text-[#1C1917] mb-1.5"
+                  className="block text-xs font-semibold text-slate-800 mb-1.5"
                 >
                   {t.chat.roleLabel}
                 </label>
@@ -500,7 +520,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                   id="chat-role"
                   value={rolePreset}
                   onChange={(e) => setRolePreset(e.target.value as ChatRolePreset)}
-                  className="w-full min-h-[42px] px-3 rounded-lg border border-[#D6CEBE] bg-white text-sm text-[#1C1917]"
+                  className="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:border-teal-700"
                 >
                   {(['clinical_guide', 'carrier_counselor', 'xuec_navigator'] as ChatRolePreset[]).map(
                     (roleKey) => (
@@ -515,7 +535,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
               <div>
                 <label
                   htmlFor="chat-model"
-                  className="block text-xs font-medium text-[#1C1917] mb-1.5"
+                  className="block text-xs font-semibold text-slate-800 mb-1.5"
                 >
                   {t.chat.modelLabel}
                 </label>
@@ -523,7 +543,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                   id="chat-model"
                   value={chatModel}
                   onChange={(e) => setChatModel(e.target.value as AllowedChatModel)}
-                  className="w-full min-h-[42px] px-3 rounded-lg border border-[#D6CEBE] bg-white text-sm text-[#1C1917]"
+                  className="w-full min-h-[42px] px-3 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 focus:outline-none focus:border-teal-700"
                 >
                   {(['gemini-4-hydrogen', 'gemini-3.1-flash-lite'] as AllowedChatModel[]).map(
                     (m) => (
@@ -535,7 +555,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                 </select>
               </div>
 
-              <p className="text-xs text-[#78716C] leading-relaxed border-t border-[#E5DFD3] pt-4">
+              <p className="text-xs text-slate-500 leading-relaxed border-t border-slate-200 pt-4">
                 {t.chat.disclaimer}
               </p>
 
@@ -547,17 +567,17 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                   ]);
                   setChatError(null);
                 }}
-                className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-lg border border-[#D6CEBE] bg-white text-xs font-medium text-[#1C1917] hover:bg-[#F3EFE7]"
+                className="inline-flex items-center gap-2 min-h-[40px] px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-800 hover:bg-slate-50 transition-colors"
               >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.chat.clear}</span>
               </button>
             </div>
 
-            <div className="lg:col-span-8 bg-[#FBF9F5] border border-[#E5DFD3] rounded-xl flex flex-col overflow-hidden">
+            <div className="lg:col-span-8 bg-white border border-slate-200 rounded-2xl flex flex-col overflow-hidden shadow-sm">
               <div
                 ref={chatScrollRef}
-                className="h-[360px] sm:h-[400px] overflow-y-auto p-5 space-y-4"
+                className="h-[360px] sm:h-[410px] overflow-y-auto p-5 space-y-4 bg-slate-50/60"
               >
                 {messages.map((msg) => (
                   <div
@@ -565,10 +585,10 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                     className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     <div
-                      className={`max-w-[85%] rounded-xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
+                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed whitespace-pre-line ${
                         msg.role === 'user'
-                          ? 'bg-[#1C1917] text-[#FBF9F5]'
-                          : 'bg-white border border-[#E5DFD3] text-[#1C1917]'
+                          ? 'bg-teal-700 text-white'
+                          : 'bg-white border border-slate-200 text-slate-800 shadow-xs'
                       }`}
                     >
                       {msg.text}
@@ -578,8 +598,8 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
 
                 {chatBusy && (
                   <div className="flex justify-start">
-                    <div className="inline-flex items-center gap-2 bg-white border border-[#E5DFD3] rounded-xl px-4 py-3 text-xs text-[#57534E]">
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#9A3412]" />
+                    <div className="inline-flex items-center gap-2 bg-white border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-600">
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-teal-700" />
                       <span>{t.chat.sending}</span>
                     </div>
                   </div>
@@ -587,13 +607,13 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
               </div>
 
               {messages.length <= 1 && (
-                <div className="px-5 pb-3 flex flex-wrap gap-2">
+                <div className="px-5 py-3 bg-slate-50/60 flex flex-wrap gap-2">
                   {t.chat.quickPrompts.map((prompt) => (
                     <button
                       key={prompt}
                       type="button"
                       onClick={() => void sendChatMessage(prompt)}
-                      className="min-h-[36px] px-3 py-1.5 rounded-lg border border-[#D6CEBE] bg-white text-xs text-[#1C1917] hover:bg-[#F3EFE7] text-left"
+                      className="min-h-[36px] px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-700 hover:border-teal-700 hover:text-teal-800 text-left transition-colors"
                     >
                       {prompt}
                     </button>
@@ -602,7 +622,10 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
               )}
 
               {chatError && (
-                <div role="alert" className="mx-5 mb-3 px-3.5 py-2.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#DC2626]">
+                <div
+                  role="alert"
+                  className="mx-5 mb-3 px-3.5 py-2.5 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"
+                >
                   {chatError}
                 </div>
               )}
@@ -612,19 +635,19 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                   e.preventDefault();
                   void sendChatMessage();
                 }}
-                className="p-4 bg-white border-t border-[#E5DFD3] flex gap-3 items-center"
+                className="p-4 bg-white border-t border-slate-200 flex gap-3 items-center"
               >
                 <input
                   type="text"
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder={t.chat.placeholder}
-                  className="flex-1 min-h-[44px] px-3.5 py-2 rounded-lg border border-[#D6CEBE] bg-[#FBF9F5] text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#9A3412]"
+                  className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-700"
                 />
                 <button
                   type="submit"
                   disabled={chatBusy || !chatInput.trim()}
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#9A3412] text-white text-sm font-medium hover:bg-[#7C2D12] disabled:opacity-50 shrink-0"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 disabled:opacity-50 shrink-0 transition-colors"
                 >
                   <Send className="w-4 h-4" aria-hidden="true" />
                   <span className="hidden sm:inline">{t.chat.send}</span>
@@ -636,21 +659,21 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
 
         {/* TAB 2: Google Maps Grounding Reference Locator */}
         {activeTab === 'maps' && (
-          <div className="mt-8 bg-[#FBF9F5] border border-[#E5DFD3] rounded-xl p-6 sm:p-8 space-y-6">
+          <div className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
+                <h2 className="font-display text-xl font-bold text-slate-900">
                   {t.maps.title}
-                </h3>
-                <p className="mt-1 text-sm text-[#57534E]">{t.maps.subtitle}</p>
+                </h2>
+                <p className="mt-1 text-sm text-slate-600">{t.maps.subtitle}</p>
               </div>
               <button
                 type="button"
                 onClick={requestGeolocation}
-                className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-lg border text-xs font-medium shrink-0 self-start ${
+                className={`inline-flex items-center gap-2 min-h-[42px] px-4 py-2 rounded-xl border text-xs font-semibold shrink-0 self-start transition-colors ${
                   geoStatus === 'active'
-                    ? 'border-[#16A34A] bg-[#ECFDF5] text-[#065F46]'
-                    : 'border-[#D6CEBE] bg-white text-[#1C1917] hover:bg-[#F3EFE7]'
+                    ? 'border-emerald-600 bg-emerald-50 text-emerald-800'
+                    : 'border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100'
                 }`}
               >
                 <Compass className="w-4 h-4" aria-hidden="true" />
@@ -676,12 +699,12 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                 value={mapsQuery}
                 onChange={(e) => setMapsQuery(e.target.value)}
                 placeholder={t.maps.searchPlaceholder}
-                className="flex-1 min-h-[46px] px-4 py-2.5 rounded-lg border border-[#D6CEBE] bg-white text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:outline-none focus:border-[#9A3412]"
+                className="flex-1 min-h-[46px] px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-teal-700"
               />
               <button
                 type="submit"
                 disabled={mapsBusy || mapsQuery.trim().length < 2}
-                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-lg bg-[#9A3412] text-white text-sm font-medium hover:bg-[#7C2D12] disabled:opacity-50 shrink-0"
+                className="inline-flex items-center justify-center gap-2 min-h-[46px] px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 disabled:opacity-50 shrink-0 transition-colors"
               >
                 {mapsBusy ? (
                   <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -693,7 +716,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
             </form>
 
             <div>
-              <p className="text-xs font-medium text-[#57534E] mb-2">
+              <p className="text-xs font-semibold text-slate-500 mb-2">
                 {t.maps.presetsLabel}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -702,7 +725,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                     key={preset.label}
                     type="button"
                     onClick={() => void runMapsSearch(preset.query)}
-                    className="min-h-[38px] px-3.5 py-1.5 rounded-lg border border-[#D6CEBE] bg-white text-xs font-medium text-[#1C1917] hover:bg-[#F3EFE7]"
+                    className="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 hover:border-teal-700 hover:bg-teal-50/50 transition-colors"
                   >
                     {preset.label}
                   </button>
@@ -711,25 +734,28 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
             </div>
 
             {mapsError && (
-              <div role="alert" className="px-4 py-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#DC2626]">
+              <div
+                role="alert"
+                className="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"
+              >
                 {mapsError}
               </div>
             )}
 
             {(mapsText || mapsPlaces.length > 0) && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2 border-t border-[#E5DFD3]">
-                <div className="lg:col-span-7 bg-white border border-[#E5DFD3] rounded-xl p-5">
-                  <div className="text-sm text-[#292524] leading-relaxed whitespace-pre-line">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4 border-t border-slate-200">
+                <div className="lg:col-span-7 bg-slate-50 border border-slate-200 rounded-xl p-5">
+                  <div className="text-sm text-slate-700 leading-relaxed whitespace-pre-line">
                     {mapsText}
                   </div>
                 </div>
 
                 <div className="lg:col-span-5 space-y-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#9A3412]">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-teal-700">
                     {t.maps.linksHeading}
-                  </h4>
+                  </h3>
                   {mapsPlaces.length === 0 ? (
-                    <p className="text-xs text-[#57534E]">{t.maps.noLinks}</p>
+                    <p className="text-xs text-slate-500">{t.maps.noLinks}</p>
                   ) : (
                     mapsPlaces.map((place) => (
                       <a
@@ -737,16 +763,16 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                         href={place.uri}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block bg-white border border-[#E5DFD3] rounded-xl p-4 hover:border-[#9A3412] transition-colors"
+                        className="block bg-white border border-slate-200 rounded-xl p-4 hover:border-teal-700 hover:shadow-sm transition-all"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <span className="font-serif text-base font-semibold text-[#1C1917]">
+                          <span className="font-display text-base font-bold text-slate-900">
                             {place.title}
                           </span>
-                          <ExternalLink className="w-4 h-4 text-[#9A3412] shrink-0 mt-0.5" aria-hidden="true" />
+                          <ExternalLink className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" aria-hidden="true" />
                         </div>
                         {place.reviewSnippets.length > 0 && (
-                          <p className="mt-2 text-xs text-[#57534E] line-clamp-3">
+                          <p className="mt-2 text-xs text-slate-600 line-clamp-3">
                             {place.reviewSnippets[0]}
                           </p>
                         )}
@@ -761,14 +787,14 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
 
         {/* TAB 3: Real-Time Speech-to-Speech Live Interpreter */}
         {activeTab === 'live' && (
-          <div className="mt-8 bg-[#FBF9F5] border border-[#E5DFD3] rounded-xl p-6 sm:p-8 space-y-6">
+          <div className="mt-8 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
-                <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
+                <h2 className="font-display text-xl font-bold text-slate-900">
                   {t.live.title}
-                </h3>
-                <p className="mt-1 text-sm text-[#57534E] max-w-2xl">{t.live.subtitle}</p>
-                <p className="mt-1 font-mono text-xs text-[#78716C]">{t.live.micHint}</p>
+                </h2>
+                <p className="mt-1 text-sm text-slate-600 max-w-2xl">{t.live.subtitle}</p>
+                <p className="mt-1 font-mono text-xs text-slate-500">{t.live.micHint}</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -781,7 +807,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                     disabled={liveStatus !== 'idle'}
                     value={liveTargetLang}
                     onChange={(e) => setLiveTargetLang(e.target.value as LocaleCode)}
-                    className="min-h-[44px] px-3.5 rounded-lg border border-[#D6CEBE] bg-white text-sm text-[#1C1917] disabled:opacity-60"
+                    className="min-h-[44px] px-3.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-900 disabled:opacity-60"
                   >
                     {SUPPORTED_LOCALES.map((loc) => (
                       <option key={loc.code} value={loc.code}>
@@ -795,7 +821,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                   <button
                     type="button"
                     onClick={() => void startLiveSession()}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#9A3412] text-white text-sm font-medium hover:bg-[#7C2D12]"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-teal-700 text-white text-sm font-semibold hover:bg-teal-800 transition-colors"
                   >
                     <Mic className="w-4 h-4" aria-hidden="true" />
                     <span>{t.live.startButton}</span>
@@ -804,7 +830,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                   <button
                     type="button"
                     onClick={stopLiveSession}
-                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-[#1C1917] text-white text-sm font-medium hover:bg-[#292524]"
+                    className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors"
                   >
                     <MicOff className="w-4 h-4" aria-hidden="true" />
                     <span>{t.live.stopButton}</span>
@@ -813,8 +839,8 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
               </div>
             </div>
 
-            <div className="flex items-center justify-between text-xs px-4 py-2.5 rounded-lg bg-white border border-[#E5DFD3]">
-              <span className="font-medium text-[#1C1917]">
+            <div className="flex items-center justify-between text-xs px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="font-semibold text-slate-800">
                 {liveStatus === 'connecting'
                   ? t.live.connecting
                   : liveStatus === 'listening'
@@ -828,7 +854,7 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
                     setInputTranscripts([]);
                     setOutputTranscripts([]);
                   }}
-                  className="text-[#9A3412] font-medium hover:underline"
+                  className="text-teal-700 font-semibold hover:underline"
                 >
                   {t.live.clearButton}
                 </button>
@@ -836,26 +862,29 @@ export const CareToolsSection: React.FC<Props> = ({ locale }) => {
             </div>
 
             {liveError && (
-              <div role="alert" className="px-4 py-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-xs text-[#DC2626]">
+              <div
+                role="alert"
+                className="px-4 py-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700"
+              >
                 {liveError}
               </div>
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-white border border-[#E5DFD3] rounded-xl p-5 min-h-[160px]">
-                <h4 className="text-xs font-medium text-[#57534E] pb-2 border-b border-[#E5DFD3]">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 min-h-[160px]">
+                <h3 className="text-xs font-semibold text-slate-500 pb-2 border-b border-slate-200">
                   {t.live.inputHeading}
-                </h4>
-                <p className="mt-3 text-sm text-[#1C1917] leading-relaxed whitespace-pre-line">
+                </h3>
+                <p className="mt-3 text-sm text-slate-900 leading-relaxed whitespace-pre-line">
                   {inputTranscripts.join(' ') || '—'}
                 </p>
               </div>
 
-              <div className="bg-white border border-[#E5DFD3] rounded-xl p-5 min-h-[160px]">
-                <h4 className="text-xs font-medium text-[#9A3412] pb-2 border-b border-[#E5DFD3]">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 min-h-[160px]">
+                <h3 className="text-xs font-semibold text-teal-700 pb-2 border-b border-slate-200">
                   {t.live.outputHeading}
-                </h4>
-                <p className="mt-3 text-sm text-[#1C1917] leading-relaxed whitespace-pre-line">
+                </h3>
+                <p className="mt-3 text-sm text-slate-900 leading-relaxed whitespace-pre-line">
                   {outputTranscripts.join(' ') || '—'}
                 </p>
               </div>
